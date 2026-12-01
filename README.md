@@ -1,9 +1,9 @@
-# Lab 7: Trail List
+# Lab 9: 
 
+I would use promiseall for pages that cannot work with every piece of data since
+it fails fast and will catch bugs faster in turn it would be used for partial results as well
 
-The click listener is attached to trail list rather than to each button due to getting the buttons destroyed and rebuilt on each reload
+The grid (row-cols-* with g-3) saved the most work, because it made the cards
+and the controls reflow at md and lg without me writing any media queries.
 
-If `loadTrails` did not guard against corrupt data, a missing key, invalid JSON, or a non-array value would hand `null` or throw a `SyntaxError` to the app, and the page would break or never load at all.
-If loadtrails did not guard against corrupt data, the page breaks after throwing a syntax error 
-
-Ai had been used to further understand how each code works and to know if I was doing the right thing
+Ai had been used to create a simpler index file and aided me for some parts of the lab
