@@ -81,12 +81,11 @@ export async function getTrailSafe(id) {
    ---------------------------------------------------------------------- */
 
 export async function loadSome(ids) {
-  const promises = ids.map(getTrailSafe);
-  const results = await Promise.allSettled(promises);
+  const results = await Promise.allSettled(ids.map((id) => fetchTrail(id)));
   const loaded = results
     .filter((r) => r.status === "fulfilled")
-    .map((r) => r.value);
-  const failed = results.filter((r) => r.status === "rejected").length;
+    .map((r) => r.value.name);
+  const failed = results.length - loaded.length;
   return { loaded, failed };
 }
 
